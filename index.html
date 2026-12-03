@@ -5235,7 +5235,7 @@ button, input, select, textarea {
           '</table></div>'
         : '');
 
-    setTimeout(function() { window.print(); }, 120);
+    openA4PreviewAndPrintModal();
   }
 
   function printDoctorBriefA4(member) {
@@ -5299,7 +5299,7 @@ button, input, select, textarea {
           }).join('') + '</tbody></table></div>'
         : '');
 
-    setTimeout(function() { window.print(); }, 120);
+    openA4PreviewAndPrintModal();
   }
 
   function printAnnualClanBookA4() {
@@ -5334,7 +5334,7 @@ button, input, select, textarea {
         '</tbody>' +
       '</table>';
 
-    setTimeout(function() { window.print(); }, 120);
+    openA4PreviewAndPrintModal();
   }
 
   function printFamilyQrKitA4(activeMember) {
@@ -5393,7 +5393,32 @@ button, input, select, textarea {
         }).join('') +
       '</div>';
 
-    setTimeout(function() { window.print(); }, 120);
+    openA4PreviewAndPrintModal();
+  }
+
+  function openA4PreviewAndPrintModal() {
+    var printArea = document.getElementById('print-area');
+    var previewHtml = printArea ? printArea.innerHTML : '';
+    global.FHV.AuthUx.openModalSheet(
+      '<div class="card-header">' +
+        '<h2 class="card-title">🖨️ ตัวอย่างเอกสาร A4 ก่อนพิมพ์ / บันทึก PDF</h2>' +
+        '<button type="button" class="icon-btn" onclick="FHV.AuthUx.closeModal()">✕</button>' +
+      '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">' +
+        '<button type="button" id="btn-exec-native-print" class="btn btn-primary" style="flex:1;">🖨️ สั่งพิมพ์ / บันทึกเป็น PDF ทันที</button>' +
+        '<button type="button" class="btn btn-secondary" onclick="FHV.AuthUx.closeModal()">ปิด</button>' +
+      '</div>' +
+      '<div style="background:#FFFFFF;border:1px solid #D1D5DB;border-radius:12px;padding:14px;max-height:60vh;overflow-y:auto;">' +
+        '<style>.qr-cutout-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;}.qr-cutout-card{border:2px dashed #374151;border-radius:10px;padding:10px;text-align:center;}.a4-table{width:100%;border-collapse:collapse;font-size:0.86rem;}.a4-table th,.a4-table td{border:1px solid #D1D5DB;padding:6px;}.a4-table th{background:#E6F4F0;}</style>' +
+        previewHtml +
+      '</div>'
+    );
+    var printBtn = document.getElementById('btn-exec-native-print');
+    if (printBtn) {
+      printBtn.onclick = function() {
+        window.print();
+      };
+    }
   }
 
   global.FHV = global.FHV || {};
