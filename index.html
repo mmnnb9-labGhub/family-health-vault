@@ -87,7 +87,7 @@ html, body {
 
 button, input, select, textarea {
   font-family: inherit;
-  font-size: 1rem;
+  font-size: max(16px, 1rem);
 }
 
 /* ==========================================================================
@@ -98,12 +98,13 @@ button, input, select, textarea {
   background: var(--watch-bg);
   color: var(--watch-text);
   border-bottom: 2px solid var(--watch-border);
-  padding: 12px 16px;
+  padding: 10px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   font-weight: 700;
+  font-size: 0.9rem;
 }
 
 .top-header {
@@ -112,31 +113,33 @@ button, input, select, textarea {
   z-index: 50;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-light);
-  border-top: 6px solid var(--member-accent);
+  border-top: 5px solid var(--member-accent);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
 }
 
 .header-row-main {
   max-width: 1360px;
   margin: 0 auto;
-  padding: 10px 14px 8px;
+  padding: 8px 12px 6px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .active-member-pill {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   background: var(--bg-subtle);
   border: 2px solid var(--member-accent);
   border-radius: var(--radius-pill);
-  padding: 5px 14px 5px 6px;
+  padding: 4px 12px 4px 5px;
   cursor: pointer;
-  min-height: var(--touch-min);
+  min-height: 44px;
+  max-width: 100%;
+  min-width: 0;
   transition: transform 0.12s ease, background-color 0.15s ease;
 }
 
@@ -145,15 +148,15 @@ button, input, select, textarea {
 }
 
 .avatar-circle {
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   background: var(--member-accent);
   color: #FFFFFF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   font-weight: 700;
   flex-shrink: 0;
   overflow: hidden;
@@ -162,32 +165,39 @@ button, input, select, textarea {
 }
 
 .avatar-circle.lg {
-  width: 62px;
-  height: 62px;
-  font-size: 1.9rem;
+  width: 58px;
+  height: 58px;
+  font-size: 1.8rem;
 }
 
 .member-meta-title {
   display: flex;
   flex-direction: column;
   text-align: left;
-  line-height: 1.22;
+  line-height: 1.2;
+  min-width: 0;
 }
 
 .member-meta-title strong {
-  font-size: 1.05rem;
+  font-size: 0.98rem;
   color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .member-meta-title span {
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .header-controls {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
@@ -195,16 +205,16 @@ button, input, select, textarea {
 .sync-shield-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
+  gap: 5px;
+  padding: 5px 10px;
   border-radius: var(--radius-pill);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 700;
   border: 1.5px solid var(--ok-border);
   background: var(--ok-bg);
   color: var(--ok-text);
   cursor: pointer;
-  min-height: 42px;
+  min-height: 38px;
 }
 
 .sync-shield-pill.pending {
@@ -220,19 +230,20 @@ button, input, select, textarea {
 }
 
 .icon-btn {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 6px 12px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 5px 10px;
   border-radius: var(--radius-sm);
   border: 1.5px solid var(--border-light);
   background: var(--bg-surface);
   color: var(--text-main);
   font-weight: 700;
+  font-size: 0.9rem;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .icon-btn:hover {
@@ -243,6 +254,44 @@ button, input, select, textarea {
   background: var(--brand-primary);
   color: #FFFFFF;
   border-color: var(--brand-primary);
+}
+
+@media (max-width: 767px) {
+  #btn-board-mode {
+    display: none !important;
+  }
+  .header-row-main {
+    padding: 6px 10px 4px;
+    gap: 6px;
+  }
+  .active-member-pill {
+    flex: 1 1 auto;
+    max-width: calc(100% - 145px);
+    min-height: 40px;
+    padding: 3px 10px 3px 4px;
+  }
+  .avatar-circle {
+    width: 34px;
+    height: 34px;
+    font-size: 1.1rem;
+  }
+  .header-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .sync-shield-pill {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 36px;
+    padding: 4px 8px;
+    font-size: 0.78rem;
+  }
+  .icon-btn {
+    min-width: 38px;
+    min-height: 38px;
+    padding: 4px 8px;
+    font-size: 0.84rem;
+  }
 }
 
 /* แถบด่วนสลับคนในบ้านเดียวกัน (Pinned Household Dock สำหรับตระกูล 40 คน) */
@@ -307,31 +356,42 @@ button, input, select, textarea {
 .app-workspace {
   max-width: 1360px;
   margin: 0 auto;
-  padding: 14px 14px 104px;
+  padding: 12px 12px calc(110px + env(safe-area-inset-bottom, 0px));
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 14px;
 }
 
 .tablet-sidebar {
   display: none;
 }
 
-@media (min-width: 860px) {
+@media (min-width: 820px) {
   .app-workspace {
-    grid-template-columns: 340px minmax(0, 1fr);
+    grid-template-columns: 290px minmax(0, 1fr);
     align-items: start;
-    padding: 18px 20px 40px;
+    padding: 16px 18px 40px;
+    gap: 16px;
   }
   .tablet-sidebar {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
     position: sticky;
-    top: 126px;
+    top: 112px;
+    max-height: calc(100dvh - 124px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 4px;
   }
   .mobile-bottom-nav {
     display: none !important;
+  }
+}
+
+@media (min-width: 1120px) {
+  .app-workspace {
+    grid-template-columns: 335px minmax(0, 1fr);
   }
 }
 
@@ -751,42 +811,59 @@ button, input, select, textarea {
   background: var(--bg-surface);
   width: 100%;
   max-width: 680px;
-  max-height: 92vh;
+  max-height: 88dvh;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   border-radius: 22px 22px 0 0;
-  padding: 20px;
+  padding: 18px 16px calc(22px + env(safe-area-inset-bottom, 0px));
   box-shadow: var(--shadow-modal);
 }
 
 @media (min-width: 680px) {
   .modal-sheet {
     border-radius: 22px;
+    padding: 20px;
   }
 }
 
 .form-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px;
+  gap: 10px;
+}
+
+/* ตารางกรอกตัวเลขสัญญาณชีพ: บนมือถือจัด 2 คอลัมน์พอดีนิ้วโป้ง เห็นครบในหน้าจอเดียว! */
+.vitals-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 768px) {
+  .vitals-form-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
 }
 
 .field-label {
   display: block;
   font-weight: 700;
-  font-size: 0.9rem;
-  margin-bottom: 5px;
+  font-size: 0.88rem;
+  margin-bottom: 4px;
   color: var(--text-main);
 }
 
 .field-input {
   width: 100%;
-  min-height: 48px;
-  padding: 10px 12px;
+  min-height: 46px;
+  padding: 8px 10px;
   border-radius: var(--radius-sm);
   border: 1.5px solid var(--border-light);
   background: #FFFFFF;
   color: var(--text-main);
-  font-size: 1.05rem;
+  font-size: max(16px, 1.02rem);
 }
 
 .field-input:focus {
@@ -796,25 +873,60 @@ button, input, select, textarea {
 }
 
 .giant-num-input {
-  font-size: 1.55rem;
+  font-size: 1.4rem;
   font-weight: 800;
   text-align: center;
-  min-height: 58px;
+  min-height: 52px;
 }
 
+/* กล่องแสดงภาพตัวอย่าง: กะทัดรัดไม่บังจอ + เลื่อนหน้าจอขึ้นลงได้ลื่นปกติ (pan-y) ยกเว้นตอนกดเปิดโหมดป้ายดำ */
 .blackout-canvas-wrap {
   position: relative;
-  border: 2px dashed var(--brand-primary);
+  border: 2px solid var(--brand-border);
   border-radius: var(--radius-sm);
   overflow: hidden;
-  background: #111827;
+  background: #1E293B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  touch-action: pan-y;
+}
+
+.blackout-canvas-wrap.drawing-mode {
+  border: 3px dashed #D97706;
+  background: #0F172A;
   touch-action: none;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.25);
 }
 
 .blackout-canvas-wrap canvas {
   display: block;
   max-width: 100%;
-  margin: 0 auto;
+  max-height: 230px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+@media (min-width: 768px) {
+  .blackout-canvas-wrap canvas {
+    max-height: 320px;
+  }
+}
+
+.capture-actions-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+@media (min-width: 680px) {
+  .capture-actions-bar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 /* การ์ดตัวใหญ่สีชัดยืนยันหน้าเคาน์เตอร์พยาบาล/เภสัชกร (เมื่อพบลายมือแพทย์) */
@@ -822,16 +934,17 @@ button, input, select, textarea {
   background: #FFFBEB;
   border: 4px solid #B45309;
   border-radius: var(--radius-md);
-  padding: 18px;
+  padding: 16px;
   color: #451A03;
 }
 
+/* ย้าย Toast ขึ้นด้านบนเพื่อไม่ให้คีย์บอร์ดมือถือหรือแถบเมนูล่างบังข้อความแจ้งเตือน */
 .toast-container {
   position: fixed;
-  bottom: 84px;
+  top: 12px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 150;
+  z-index: 220;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -842,9 +955,10 @@ button, input, select, textarea {
 .toast-msg {
   background: #18221F;
   color: #FFFFFF;
-  padding: 12px 16px;
+  padding: 11px 16px;
   border-radius: var(--radius-sm);
   font-weight: 700;
+  font-size: 0.94rem;
   box-shadow: var(--shadow-modal);
   text-align: center;
 }
@@ -4411,72 +4525,78 @@ window.__FHV_SINGLE_FILE__ = true;
           '<span class="badge badge-info">รองรับ ถ่ายรูป • พูดด้วยเสียง • กดตัวเลข</span>' +
         '</div>' +
 
-        /* แถบ 3 วิธีป้อนข้อมูลที่ง่ายที่สุดสำหรับวัย 4–90 ปี */
-        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:16px;">' +
-          '<label class="btn btn-primary" style="cursor:pointer;">' +
-            '📷 1. ถ่ายรูป / เลือกรูปจาก LINE' +
+        /* แถบปุ่มหลัก 2 ปุ่มใหญ่ด้านบน (ถ่ายรูป | พูดด้วยเสียง) + ลิงก์ทดสอบตัวอย่าง */
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">' +
+          '<label class="btn btn-primary" style="cursor:pointer;padding:10px 8px;font-size:0.98rem;">' +
+            '📷 ถ่ายรูป / เลือกรูป' +
             '<input id="inp-camera-file" type="file" accept="image/*" style="display:none;">' +
           '</label>' +
-          '<button type="button" id="btn-voice-dictate" class="btn btn-outline-brand">' +
-            '🎙️ 2. กดพูดด้วยเสียงภาษาไทย' +
+          '<button type="button" id="btn-voice-dictate" class="btn btn-outline-brand" style="padding:10px 8px;font-size:0.98rem;">' +
+            '🎙️ พูดด้วยเสียงไทย' +
           '</button>' +
-          '<button type="button" id="btn-sim-ocr-demo" class="btn btn-secondary">' +
-            '✨ ทดสอบสแกนตัวอย่าง (มี/ไม่มีลายมือหมอ)' +
-          '</button>' +
+        '</div>' +
+        '<div style="margin-bottom:12px;text-align:right;">' +
+          '<button type="button" id="btn-sim-ocr-demo" class="dock-chip" style="font-size:0.82rem;min-height:34px;">✨ ทดสอบสแกนตัวอย่าง (มี/ไม่มีลายมือหมอ)</button>' +
         '</div>' +
 
         '<div id="voice-live-status" class="hidden card" style="background:#FEF3C7;color:#78350F;margin-bottom:12px;font-weight:700;"></div>' +
 
-        /* พื้นที่แสดงรูปภาพ + แปรงป้ายดำปิดข้อมูลส่วนตัว (PII Blackout Brush) + การ์ดเตือนลายมือแพทย์ */
-        '<div id="photo-preview-panel" class="hidden" style="margin-bottom:16px;">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">' +
-            '<strong>🖌️ ใช้นิ้วลากป้ายดำทับ “ชื่อ-สกุล / เลขบัตร” บนรูปก่อนส่ง AI ฟรี (ปกป้อง PDPA 100%)</strong>' +
-            '<div style="display:flex;gap:8px;">' +
-              '<button type="button" id="btn-run-ai-ocr" class="btn btn-primary" style="min-height:40px;">🔍 ให้ AI อ่านตัวพิมพ์จากภาพ</button>' +
-              '<button type="button" id="btn-flag-handwriting" class="btn btn-secondary" style="min-height:40px;">✍️ พบลายมือหมอ (ห้ามเดา)</button>' +
+        /* พื้นที่ภาพตัวอย่างกะทัดรัด: เลื่อนหน้าจอขึ้นลงได้ลื่นปกติ 100% (เปิดโหมดป้ายดำเฉพาะตอนกดปุ่มเท่านั้น!) */
+        '<div id="photo-preview-panel" class="hidden card" style="background:#F8FAFC;padding:12px;margin-bottom:14px;">' +
+          '<div class="capture-actions-bar">' +
+            '<button type="button" id="btn-run-ai-ocr" class="btn btn-primary" style="min-height:42px;padding:6px 8px;font-size:0.9rem;">🔍 AI อ่านตัวเลข</button>' +
+            '<button type="button" id="btn-toggle-blackout" class="btn btn-secondary" style="min-height:42px;padding:6px 8px;font-size:0.9rem;">🖌️ ป้ายดำ: ปิด</button>' +
+            '<button type="button" id="btn-zoom-photo" class="btn btn-secondary" style="min-height:42px;padding:6px 8px;font-size:0.9rem;">🔎 ขยายดูชัดๆ</button>' +
+            '<button type="button" id="btn-remove-photo" class="btn btn-secondary" style="min-height:42px;padding:6px 8px;font-size:0.9rem;color:#991B1B;">🗑️ ลบรูป</button>' +
+          '</div>' +
+          '<div id="blackout-hint-bar" style="font-size:0.82rem;color:#43534E;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
+            '<span id="blackout-hint-text">✓ แตะเลื่อนหน้าจอขึ้น–ลงบนภาพได้ตามปกติ (กดปุ่ม “🖌️ ป้ายดำ” หากต้องการลากปิดชื่อ-สกุล)</span>' +
+            '<div style="display:flex;gap:6px;">' +
+              '<button type="button" id="btn-reset-blackout" class="dock-chip hidden" style="min-height:30px;font-size:0.78rem;">↩️ ล้างรอยป้ายดำ</button>' +
+              '<button type="button" id="btn-flag-handwriting" class="dock-chip" style="min-height:30px;font-size:0.78rem;">✍️ พบลายมือหมอ</button>' +
             '</div>' +
           '</div>' +
-          '<div class="blackout-canvas-wrap">' +
+          '<div id="blackout-canvas-wrap" class="blackout-canvas-wrap">' +
             '<canvas id="capture-blackout-canvas" width="640" height="400"></canvas>' +
           '</div>' +
         '</div>' +
 
         /* การ์ดสรุปตัวใหญ่สีชัดยืนยันหน้าเคาน์เตอร์พยาบาล/เภสัชกร เมื่อพบลายมือแพทย์ */
-        '<div id="handwriting-counter-card" class="counter-verify-card hidden" style="margin-bottom:16px;">' +
-          '<div style="font-size:1.25rem;font-weight:900;color:#991B1B;">🛑 พบข้อความลายมือแพทย์ — ระบบงดคาดเดาชื่อยาอัตโนมัติเพื่อความปลอดภัยสูงสุด!</div>' +
-          '<p style="margin:6px 0;font-weight:700;">กรุณายื่นหน้าจอ “การ์ดยืนยันหน้าเคาน์เตอร์” พร้อมภาพถ่ายต้นฉบับด้านบน ให้พยาบาลหรือเภสัชกรช่วยยืนยันชื่อยาและวิธีรับประทานโดยตรง:</p>' +
-          '<div style="background:#FFFFFF;padding:12px;border-radius:10px;border:2px solid #D97706;font-size:1.1rem;">' +
+        '<div id="handwriting-counter-card" class="counter-verify-card hidden" style="margin-bottom:14px;">' +
+          '<div style="font-size:1.15rem;font-weight:900;color:#991B1B;">🛑 พบข้อความลายมือแพทย์ — ระบบงดคาดเดาชื่อยาอัตโนมัติเพื่อความปลอดภัยสูงสุด!</div>' +
+          '<p style="margin:6px 0;font-weight:700;font-size:0.94rem;">กรุณายื่นหน้าจอนี้พร้อมภาพถ่ายต้นฉบับ ให้พยาบาลหรือเภสัชกรช่วยยืนยันชื่อยาและวิธีรับประทานโดยตรง:</p>' +
+          '<div style="background:#FFFFFF;padding:10px;border-radius:10px;border:2px solid #D97706;font-size:1rem;">' +
             '<div>👤 ผู้ป่วย: <b>' + esc(member.Full_Name) + ' (' + esc(member.Nickname) + ' อายุ ' + age + ' ปี)</b></div>' +
             '<div>🚨 ประวัติแพ้ยา: <b style="color:#B91C1C;">' + esc(member.Drug_Allergies || 'ไม่มี') + '</b></div>' +
             '<div>🏥 โรคประจำตัว: <b>' + esc(member.Chronic_Conditions || 'ไม่มี') + '</b></div>' +
           '</div>' +
         '</div>' +
 
-        /* แป้นตัวเลขยักษ์ 100% AI-Optional (ใช้งานได้ทันทีแม้ไม่มีเน็ตหรือโควตา AI ฟรีหมด) */
-        '<h3 style="margin:4px 0 10px;font-size:1.05rem;color:#0F5C4D;">🔢 แป้นกรอกด่วนตัวใหญ่ (กรอกเฉพาะค่าที่วัดวันนี้ — เว้นช่องอื่นว่างได้เลย)</h3>' +
-        '<div class="form-grid">' +
+        /* แป้นตัวเลข 2 คอลัมน์กะทัดรัด (เห็นความดันตัวบน/ล่างคู่กันชัดเจน ไม่ต้องไถจอยาว!) */
+        '<h3 style="margin:4px 0 8px;font-size:1rem;color:#0F5C4D;">🔢 แป้นกรอกตัวเลข (กรอกเฉพาะค่าที่วัดวันนี้)</h3>' +
+        '<div class="vitals-form-grid">' +
           '<div>' +
-            '<label class="field-label" for="v-sys">ความดันตัวบน (SYS)</label>' +
+            '<label class="field-label" for="v-sys">ตัวบน (SYS)</label>' +
             '<input id="v-sys" type="number" inputmode="numeric" class="field-input giant-num-input" placeholder="125">' +
           '</div>' +
           '<div>' +
-            '<label class="field-label" for="v-dia">ความดันตัวล่าง (DIA)</label>' +
+            '<label class="field-label" for="v-dia">ตัวล่าง (DIA)</label>' +
             '<input id="v-dia" type="number" inputmode="numeric" class="field-input giant-num-input" placeholder="80">' +
           '</div>' +
           '<div>' +
-            '<label class="field-label" for="v-pulse">ชีพจร (ครั้ง/นาที)</label>' +
+            '<label class="field-label" for="v-pulse">ชีพจร (bpm)</label>' +
             '<input id="v-pulse" type="number" inputmode="numeric" class="field-input giant-num-input" placeholder="72">' +
           '</div>' +
           '<div>' +
-            '<label class="field-label" for="v-dtx">น้ำตาลปลายนิ้ว (DTX)</label>' +
+            '<label class="field-label" for="v-dtx">น้ำตาล (DTX)</label>' +
             '<input id="v-dtx" type="number" inputmode="numeric" class="field-input giant-num-input" placeholder="110">' +
           '</div>' +
           '<div>' +
-            '<label class="field-label" for="v-spo2">ออกซิเจนนิ้ว (SpO2 %)</label>' +
+            '<label class="field-label" for="v-spo2">ออกซิเจน (%)</label>' +
             '<input id="v-spo2" type="number" inputmode="numeric" class="field-input giant-num-input" placeholder="98">' +
           '</div>' +
           '<div>' +
-            '<label class="field-label" for="v-temp">อุณหภูมิไข้ (°C)</label>' +
+            '<label class="field-label" for="v-temp">ไข้ (°C)</label>' +
             '<input id="v-temp" type="number" step="0.1" inputmode="decimal" class="field-input giant-num-input" placeholder="36.8">' +
           '</div>' +
           '<div>' +
@@ -4484,9 +4604,9 @@ window.__FHV_SINGLE_FILE__ = true;
             '<input id="v-weight" type="number" step="0.1" inputmode="decimal" class="field-input giant-num-input" placeholder="' + (isChild ? '16.8' : '55.0') + '">' +
           '</div>' +
           '<div>' +
-            '<label class="field-label" for="v-period">ช่วงเวลาที่วัด</label>' +
-            '<select id="v-period" class="field-input" style="min-height:58px;font-weight:700;">' +
-              '<option value="MORNING">🌅 เช้า (หลังตื่น/ก่อนยา)</option>' +
+            '<label class="field-label" for="v-period">ช่วงเวลา</label>' +
+            '<select id="v-period" class="field-input" style="min-height:52px;font-weight:700;">' +
+              '<option value="MORNING">🌅 เช้า</option>' +
               '<option value="NOON">☀️ กลางวัน</option>' +
               '<option value="EVENING">🌆 เย็น</option>' +
               '<option value="BEDTIME">🌙 ก่อนนอน</option>' +
@@ -4495,21 +4615,21 @@ window.__FHV_SINGLE_FILE__ = true;
         '</div>' +
 
         (isChild
-          ? '<div style="margin-top:12px;background:#FFF7ED;padding:12px;border-radius:12px;border:1px solid #FDBA74;">' +
-              '<label style="display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;">' +
-                '<input id="chk-child-antipyretic" type="checkbox" style="width:22px;height:22px;">' +
-                '<span>💊 เพิ่งป้อนยาลดไข้เด็กเมื่อสักครู่ (เปิดนาฬิกานับถอยหลัง 4 ชม. กันป้อนยาซ้ำบนหน้าแรก)</span>' +
+          ? '<div style="margin-top:10px;background:#FFF7ED;padding:10px;border-radius:12px;border:1px solid #FDBA74;">' +
+              '<label style="display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;font-size:0.92rem;">' +
+                '<input id="chk-child-antipyretic" type="checkbox" style="width:22px;height:22px;flex-shrink:0;">' +
+                '<span>💊 เพิ่งป้อนยาลดไข้เด็กเมื่อสักครู่ (เปิดนาฬิกานับถอยหลัง 4 ชม. กันป้อนยาซ้ำ)</span>' +
               '</label>' +
             '</div>'
           : '') +
 
-        '<div style="margin-top:12px;">' +
-          '<label class="field-label" for="v-note">บันทึกอาการเพิ่มเติม / ชื่ออาหารที่ทาน</label>' +
-          '<input id="v-note" type="text" class="field-input" placeholder="เช่น สบายดี / เวียนศีรษะเล็กน้อย / เช็ดตัวลดไข้แล้ว">' +
+        '<div style="margin-top:10px;">' +
+          '<label class="field-label" for="v-note">บันทึกอาการเพิ่มเติม</label>' +
+          '<input id="v-note" type="text" class="field-input" placeholder="เช่น สบายดี / เวียนศีรษะเล็กน้อย / เช็ดตัวแล้ว">' +
         '</div>' +
 
-        '<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">' +
-          '<button type="button" id="btn-submit-vitals" class="btn btn-primary btn-block" style="font-size:1.15rem;min-height:58px;">' +
+        '<div style="margin-top:14px;">' +
+          '<button type="button" id="btn-submit-vitals" class="btn btn-primary btn-block" style="font-size:1.1rem;min-height:54px;">' +
             '✓ ตรวจสอบและบันทึกข้อมูลสุขภาพ' +
           '</button>' +
         '</div>' +
@@ -4521,14 +4641,82 @@ window.__FHV_SINGLE_FILE__ = true;
   function bindCaptureWorkspaceEvents(presetMode) {
     var fileInput = document.getElementById('inp-camera-file');
     var previewPanel = document.getElementById('photo-preview-panel');
+    var canvasWrap = document.getElementById('blackout-canvas-wrap');
     var canvas = document.getElementById('capture-blackout-canvas');
     var hwCard = document.getElementById('handwriting-counter-card');
+    var btnToggleDraw = document.getElementById('btn-toggle-blackout');
+    var btnResetDraw = document.getElementById('btn-reset-blackout');
+    var hintText = document.getElementById('blackout-hint-text');
 
     currentCaptureState.hasImage = false;
     currentCaptureState.mediaBundle = null;
     currentCaptureState.hasHandwritingFlag = false;
+    currentCaptureState.blackoutActive = false;
+    currentCaptureState.originalImage = null;
+
+    function updateDrawModeUi() {
+      var on = Boolean(currentCaptureState.blackoutActive);
+      if (canvasWrap) canvasWrap.classList.toggle('drawing-mode', on);
+      if (btnToggleDraw) {
+        btnToggleDraw.textContent = on ? '✓ ป้ายเสร็จแล้ว' : '🖌️ ป้ายดำ: ปิด';
+        btnToggleDraw.className = on ? 'btn btn-danger' : 'btn btn-secondary';
+        btnToggleDraw.style.minHeight = '42px';
+        btnToggleDraw.style.padding = '6px 8px';
+        btnToggleDraw.style.fontSize = '0.9rem';
+      }
+      if (btnResetDraw) btnResetDraw.classList.toggle('hidden', !on);
+      if (hintText) {
+        hintText.innerHTML = on
+          ? '<b style="color:#B45309;">🖌️ โหมดป้ายดำเปิดอยู่:</b> ใช้นิ้วลากทับชื่อ-สกุลบนภาพได้เลย เสร็จแล้วกดปุ่มสีแดงด้านบนเพื่อเลื่อนจอต่อ'
+          : '✓ แตะเลื่อนหน้าจอขึ้น–ลงบนภาพได้ตามปกติ (กด “🖌️ ป้ายดำ” หากต้องการปิดชื่อก่อนส่ง AI)';
+      }
+    }
 
     setupBlackoutBrushOnCanvas(canvas);
+    updateDrawModeUi();
+
+    if (btnToggleDraw) {
+      btnToggleDraw.onclick = function() {
+        currentCaptureState.blackoutActive = !currentCaptureState.blackoutActive;
+        updateDrawModeUi();
+      };
+    }
+
+    if (btnResetDraw) {
+      btnResetDraw.onclick = function() {
+        if (currentCaptureState.originalImage && canvas) {
+          var ctx = canvas.getContext('2d');
+          ctx.drawImage(currentCaptureState.originalImage, 0, 0, canvas.width, canvas.height);
+          currentCaptureState.mediaBundle = global.FHV.DB.compressCanvasDualRes(canvas);
+          if (global.FHV.App) global.FHV.App.toast('↩️ ล้างรอยป้ายดำกลับเป็นภาพต้นฉบับแล้ว');
+        }
+      };
+    }
+
+    var btnZoom = document.getElementById('btn-zoom-photo');
+    if (btnZoom) {
+      btnZoom.onclick = function() {
+        if (!currentCaptureState.hasImage || !canvas) return;
+        var dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+        global.FHV.AuthUx.openModalSheet(
+          '<div class="card-header"><h3 class="card-title">🔎 ดูภาพถ่ายขนาดเต็ม</h3><button type="button" class="icon-btn" onclick="FHV.AuthUx.closeModal()">✕ ปิด</button></div>' +
+          '<div style="text-align:center;background:#111827;border-radius:12px;padding:8px;"><img src="' + dataUrl + '" style="max-width:100%;max-height:70dvh;object-fit:contain;border-radius:8px;"></div>'
+        );
+      };
+    }
+
+    var btnRemove = document.getElementById('btn-remove-photo');
+    if (btnRemove) {
+      btnRemove.onclick = function() {
+        currentCaptureState.hasImage = false;
+        currentCaptureState.mediaBundle = null;
+        currentCaptureState.originalImage = null;
+        currentCaptureState.blackoutActive = false;
+        updateDrawModeUi();
+        if (previewPanel) previewPanel.classList.add('hidden');
+        if (fileInput) fileInput.value = '';
+      };
+    }
 
     if (fileInput) {
       fileInput.onchange = function(e) {
@@ -4565,7 +4753,6 @@ window.__FHV_SINGLE_FILE__ = true;
         currentCaptureState.mediaBundle = compressed;
 
         if (!db.state.config.gasUrl) {
-          // โหมดสาธิตในเครื่อง: จำลองผลอ่านหน้าจอเครื่องวัดความดันด้วยความมั่นใจสีเขียว
           document.getElementById('v-sys').value = '132';
           document.getElementById('v-dia').value = '79';
           document.getElementById('v-pulse').value = '71';
@@ -4580,7 +4767,7 @@ window.__FHV_SINGLE_FILE__ = true;
         }
 
         btnRunOcr.disabled = true;
-        btnRunOcr.textContent = 'กำลังอ่านตัวพิมพ์...';
+        btnRunOcr.textContent = '⏳ กำลังอ่าน...';
         try {
           var res = await db.callGasApi('aiExtractDocument', {
             mimeType: compressed.mimeType,
@@ -4597,7 +4784,7 @@ window.__FHV_SINGLE_FILE__ = true;
           }
         } finally {
           btnRunOcr.disabled = false;
-          btnRunOcr.textContent = '🔍 ให้ AI อ่านตัวพิมพ์จากภาพ';
+          btnRunOcr.textContent = '🔍 AI อ่านตัวเลข';
         }
       };
     }
@@ -4619,14 +4806,16 @@ window.__FHV_SINGLE_FILE__ = true;
     reader.onload = function(ev) {
       var img = new Image();
       img.onload = function() {
-        var maxW = 720;
-        var ratio = Math.min(1, maxW / img.width);
+        var maxSide = 960;
+        var ratio = Math.min(1, maxSide / Math.max(img.width, img.height));
         canvas.width = Math.round(img.width * ratio);
         canvas.height = Math.round(img.height * ratio);
         var ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         previewPanel.classList.remove('hidden');
         currentCaptureState.hasImage = true;
+        currentCaptureState.originalImage = img;
+        currentCaptureState.blackoutActive = false;
         currentCaptureState.mediaBundle = global.FHV.DB.compressCanvasDualRes(canvas);
       };
       img.src = ev.target.result;
@@ -4650,18 +4839,19 @@ window.__FHV_SINGLE_FILE__ = true;
     }
 
     function start(e) {
-      if (!currentCaptureState.hasImage) return;
+      // ป้องกันการขวางการเลื่อนหน้าจอบนมือถือ: วาดป้ายดำเฉพาะตอนกดเปิดโหมดป้ายดำเท่านั้น!
+      if (!currentCaptureState.hasImage || !currentCaptureState.blackoutActive) return;
       drawing = true;
       var p = getPt(e);
       ctx.strokeStyle = '#000000';
-      ctx.lineWidth = Math.max(18, canvas.width * 0.04);
+      ctx.lineWidth = Math.max(18, canvas.width * 0.045);
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(p.x, p.y);
     }
 
     function move(e) {
-      if (!drawing) return;
+      if (!drawing || !currentCaptureState.blackoutActive) return;
       e.preventDefault();
       var p = getPt(e);
       ctx.lineTo(p.x, p.y);
@@ -4677,7 +4867,7 @@ window.__FHV_SINGLE_FILE__ = true;
     canvas.addEventListener('mousedown', start);
     canvas.addEventListener('mousemove', move);
     window.addEventListener('mouseup', end);
-    canvas.addEventListener('touchstart', start, { passive: false });
+    canvas.addEventListener('touchstart', start, { passive: true });
     canvas.addEventListener('touchmove', move, { passive: false });
     canvas.addEventListener('touchend', end);
   }
@@ -6029,7 +6219,7 @@ window.__FHV_SINGLE_FILE__ = true;
 
   function renderAll() {
     global.FHV.AuthUx.renderTopIdentityAndDock();
-    if (window.innerWidth >= 860) {
+    if (window.innerWidth >= 820) {
       renderTabletLeftSidebar();
     }
     renderDynamicTopBanners();
@@ -6063,7 +6253,7 @@ window.__FHV_SINGLE_FILE__ = true;
    */
   function renderTabletLeftSidebar() {
     var side = document.getElementById('tablet-left-pane');
-    if (!side || window.innerWidth < 860) return;
+    if (!side || window.innerWidth < 820) return;
     var db = global.FHV.DB;
     var esc = global.FHV.AuthUx.escapeHtml;
     var m = db.getActiveMember();
